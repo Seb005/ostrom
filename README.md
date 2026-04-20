@@ -46,4 +46,4 @@ components/               Nav, Footer, primitives typo, cartes, formulaires
 
 ## Contact
 
-Sébastien Bélisle · sbelisle@cjeao.qc.ca · Abitibi‑Témiscamingue, Québec
+Sébastien Bélisle · sbelisle@cjeao.qc.ca

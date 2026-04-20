@@ -66,7 +66,7 @@ export default function CooperativePage() {
               "Lancer l’outil interne en version minimale fonctionnelle",
               "Décrocher 2 à 3 mandats‑phares par service",
               "Produire un livre blanc : Les DG d’OBNL communautaires en 2026",
-              "Établir des partenariats avec les Centraide régionaux, le CISSS de l’Abitibi‑Témiscamingue et les CDC",
+              "Établir des partenariats avec les Centraide régionaux et les CDC à travers le Québec",
             ]}
           />
           <Roadmap

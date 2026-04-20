@@ -12,7 +12,7 @@ export function Footer() {
             <span className="font-serif text-lg">Ostrom</span>
           </div>
           <p className="text-ink/70 max-w-xs">
-            Coopérative de solidarité en développement — Abitibi‑Témiscamingue, Québec.
+            Coopérative de solidarité en développement — Québec.
           </p>
         </div>
         <div>
@@ -36,7 +36,6 @@ export function Footer() {
       <div className="border-t border-line/60">
         <div className="max-w-6xl mx-auto px-6 py-5 text-xs text-ink/60 flex flex-wrap gap-3 justify-between">
           <span>© {new Date().getFullYear()} Ostrom — Coopérative de solidarité (en développement)</span>
-          <span>Nommée en hommage à Elinor Ostrom (1933‑2012)</span>
         </div>
       </div>
     </footer>

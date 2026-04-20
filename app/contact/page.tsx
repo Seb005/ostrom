@@ -34,8 +34,7 @@ export default function ContactPage() {
             <div>
               <h2 className="font-serif text-xl text-ink mb-2">Territoire</h2>
               <p className="text-ink/80">
-                Basé en Abitibi‑Témiscamingue.<br />
-                Mandats partout au Québec — en personne ou en visioconférence.
+                Partout au Québec — en personne ou en visioconférence.
               </p>
             </div>
             <div className="rounded-xl bg-line/30 p-5 text-sm text-ink/75">
