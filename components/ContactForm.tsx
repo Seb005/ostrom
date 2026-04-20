@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 
 const sujets = [
@@ -14,7 +13,6 @@ const sujets = [
 ];
 
 export function ContactForm() {
-  const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(false);
 
@@ -33,7 +31,7 @@ export function ContactForm() {
         body: data.toString(),
       });
       if (res.ok) {
-        router.push("/merci");
+        window.location.href = "/merci";
       } else {
         setError(true);
         setSubmitting(false);

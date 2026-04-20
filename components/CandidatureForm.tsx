@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 
 const regions = [
@@ -35,7 +34,6 @@ const expertises = [
 ];
 
 export function CandidatureForm() {
-  const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(false);
 
@@ -59,7 +57,7 @@ export function CandidatureForm() {
         body: params.toString(),
       });
       if (res.ok) {
-        router.push("/merci");
+        window.location.href = "/merci";
       } else {
         setError(true);
         setSubmitting(false);
