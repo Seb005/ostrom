@@ -1,3 +1,8 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { FormEvent, useState } from "react";
+
 const sujets = [
   "Demande de mandat (coaching)",
   "Demande de mandat (CA)",
@@ -9,13 +14,43 @@ const sujets = [
 ];
 
 export function ContactForm() {
+  const router = useRouter();
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(false);
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setSubmitting(true);
+    setError(false);
+
+    const form = e.currentTarget;
+    const data = new URLSearchParams(new FormData(form) as unknown as Record<string, string>);
+
+    try {
+      const res = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: data.toString(),
+      });
+      if (res.ok) {
+        router.push("/merci");
+      } else {
+        setError(true);
+        setSubmitting(false);
+      }
+    } catch {
+      setError(true);
+      setSubmitting(false);
+    }
+  }
+
   return (
     <form
       name="contact"
       method="POST"
       data-netlify="true"
       data-netlify-honeypot="bot-field"
-      action="/merci"
+      onSubmit={handleSubmit}
       className="space-y-6"
     >
       <input type="hidden" name="form-name" value="contact" />
@@ -76,11 +111,19 @@ export function ContactForm() {
         />
       </label>
 
+      {error && (
+        <p className="text-sm text-red-600">
+          Une erreur est survenue. Veuillez réessayer ou écrire directement à{" "}
+          <a href="mailto:sbelisle@cjeao.qc.ca" className="underline">sbelisle@cjeao.qc.ca</a>.
+        </p>
+      )}
+
       <button
         type="submit"
-        className="inline-flex items-center gap-2 rounded-full bg-forest text-paper px-6 py-3 text-sm font-medium hover:bg-ink transition-colors"
+        disabled={submitting}
+        className="inline-flex items-center gap-2 rounded-full bg-forest text-paper px-6 py-3 text-sm font-medium hover:bg-ink transition-colors disabled:opacity-60"
       >
-        Envoyer <span aria-hidden>→</span>
+        {submitting ? "Envoi en cours…" : <>Envoyer <span aria-hidden>→</span></>}
       </button>
     </form>
   );

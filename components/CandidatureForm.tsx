@@ -1,3 +1,8 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { FormEvent, useState } from "react";
+
 const regions = [
   "Abitibi‑Témiscamingue",
   "Bas‑Saint‑Laurent",
@@ -19,7 +24,7 @@ const regions = [
 ];
 
 const expertises = [
-  "Direction générale d’OBNL",
+  "Direction générale d'OBNL",
   "Gouvernance de CA",
   "Relations avec les bailleurs",
   "Gestion financière communautaire",
@@ -30,13 +35,48 @@ const expertises = [
 ];
 
 export function CandidatureForm() {
+  const router = useRouter();
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState(false);
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setSubmitting(true);
+    setError(false);
+
+    const form = e.currentTarget;
+    // FormData handles multiple checkboxes with same name correctly
+    const formData = new FormData(form);
+    const params = new URLSearchParams();
+    formData.forEach((value, key) => {
+      params.append(key, value.toString());
+    });
+
+    try {
+      const res = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: params.toString(),
+      });
+      if (res.ok) {
+        router.push("/merci");
+      } else {
+        setError(true);
+        setSubmitting(false);
+      }
+    } catch {
+      setError(true);
+      setSubmitting(false);
+    }
+  }
+
   return (
     <form
       name="candidature-partenaire"
       method="POST"
       data-netlify="true"
       data-netlify-honeypot="bot-field"
-      action="/merci"
+      onSubmit={handleSubmit}
       className="space-y-6"
     >
       <input type="hidden" name="form-name" value="candidature-partenaire" />
@@ -57,7 +97,7 @@ export function CandidatureForm() {
       <div className="grid md:grid-cols-2 gap-5">
         <SelectField label="Région" name="region" options={regions} required />
         <Field
-          label="Années d’expérience en OBNL"
+          label="Années d'expérience en OBNL"
           name="experience"
           type="number"
           min={0}
@@ -69,7 +109,7 @@ export function CandidatureForm() {
 
       <fieldset>
         <legend className="block text-sm text-ink/80 mb-3">
-          Domaines d’expertise <span className="text-ocre">*</span>
+          Domaines d&apos;expertise <span className="text-ocre">*</span>
         </legend>
         <div className="grid sm:grid-cols-2 gap-2">
           {expertises.map((e) => (
@@ -89,11 +129,19 @@ export function CandidatureForm() {
         placeholder="Parlez‑nous de votre parcours et de ce qui vous attire dans le modèle coopératif."
       />
 
+      {error && (
+        <p className="text-sm text-red-600">
+          Une erreur est survenue. Veuillez réessayer ou écrire directement à{" "}
+          <a href="mailto:sbelisle@cjeao.qc.ca" className="underline">sbelisle@cjeao.qc.ca</a>.
+        </p>
+      )}
+
       <button
         type="submit"
-        className="inline-flex items-center gap-2 rounded-full bg-forest text-paper px-6 py-3 text-sm font-medium hover:bg-ink transition-colors"
+        disabled={submitting}
+        className="inline-flex items-center gap-2 rounded-full bg-forest text-paper px-6 py-3 text-sm font-medium hover:bg-ink transition-colors disabled:opacity-60"
       >
-        Envoyer ma candidature <span aria-hidden>→</span>
+        {submitting ? "Envoi en cours…" : <>Envoyer ma candidature <span aria-hidden>→</span></>}
       </button>
       <p className="text-xs text-ink/55">
         Vos informations sont confidentielles. Nous vous répondons dans les 5 jours ouvrables.
