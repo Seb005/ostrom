@@ -62,6 +62,28 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
         />
+        {/* Formulaires cachés pour la détection Netlify au build time */}
+        <form name="contact" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+          <input type="hidden" name="form-name" value="contact" />
+          <input name="bot-field" />
+          <input name="nom" />
+          <input name="courriel" type="email" />
+          <input name="organisme" />
+          <input name="sujet" />
+          <textarea name="message" />
+        </form>
+        <form name="candidature-partenaire" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+          <input type="hidden" name="form-name" value="candidature-partenaire" />
+          <input name="bot-field" />
+          <input name="nom" />
+          <input name="courriel" type="email" />
+          <input name="telephone" type="tel" />
+          <input name="lien" type="url" />
+          <input name="region" />
+          <input name="experience" type="number" />
+          <input name="expertises" type="checkbox" />
+          <textarea name="motivation" />
+        </form>
         <Nav />
         <main className="flex-1">{children}</main>
         <Footer />
