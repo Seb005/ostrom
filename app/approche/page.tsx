@@ -71,14 +71,14 @@ export default function ApprochePage() {
 
         <div className="mt-8 rounded-2xl border border-line/70 bg-paper overflow-hidden max-w-4xl">
           <div className="flex flex-col md:flex-row">
-            <div className="md:w-64 shrink-0 bg-ink/5 flex items-end justify-center pt-8 md:pt-0">
+            <div className="md:w-72 shrink-0 flex items-start justify-center p-6 md:p-8">
               <img
-                src="/Elinor.PNG"
+                src="/Elinor2.png"
                 alt="Illustration d’Elinor Ostrom"
-                className="w-48 md:w-full max-w-[16rem] object-contain block"
+                className="w-full max-w-[16rem] object-contain block"
               />
             </div>
-            <div className="p-8 md:p-10 flex flex-col justify-center">
+            <div className="p-8 md:p-10 md:pl-0 flex flex-col justify-start">
               <p className="font-serif text-xl text-ink font-medium mb-1">Elinor Ostrom</p>
               <p className="text-sm text-ocre tracking-widest uppercase mb-4">Prix Nobel d’économie 2009</p>
               <p className="text-ink/80 leading-relaxed mb-4">
