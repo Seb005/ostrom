@@ -70,15 +70,8 @@ export default function ApprochePage() {
         <H2 className="max-w-4xl">Les huit principes de gouvernance des communs — un manuel de gouvernance d’OBNL.</H2>
 
         <div className="mt-8 rounded-2xl border border-line/70 bg-paper overflow-hidden max-w-4xl">
-          <div className="flex flex-col md:flex-row">
-            <div className="md:w-72 shrink-0 flex items-start justify-center p-6 md:p-8">
-              <img
-                src="/Elinor2.png"
-                alt="Illustration d’Elinor Ostrom"
-                className="w-full max-w-[16rem] object-contain block"
-              />
-            </div>
-            <div className="p-8 md:p-10 md:pl-0 flex flex-col justify-start">
+          <div className="flex flex-col md:flex-row md:items-start">
+            <div className="p-8 md:p-10 flex flex-col justify-start md:w-[55%] shrink-0">
               <p className="font-serif text-xl text-ink font-medium mb-1">Elinor Ostrom</p>
               <p className="text-sm text-ocre tracking-widest uppercase mb-4">Prix Nobel d’économie 2009</p>
               <p className="text-ink/80 leading-relaxed mb-4">
@@ -99,6 +92,13 @@ export default function ApprochePage() {
                 que la gouvernance collective fonctionne — et qu’elle peut être apprise,
                 codifiée et transmise.
               </p>
+            </div>
+            <div className="flex-1 flex items-start justify-center p-4 md:p-6 min-h-[220px]">
+              <img
+                src="/Elinor2.png"
+                alt="Illustration d'Elinor Ostrom"
+                className="w-full object-contain"
+              />
             </div>
           </div>
         </div>
