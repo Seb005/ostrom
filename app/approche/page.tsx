@@ -68,13 +68,41 @@ export default function ApprochePage() {
       <Section>
         <Eyebrow>Elinor Ostrom</Eyebrow>
         <H2 className="max-w-4xl">Les huit principes de gouvernance des communs — un manuel de gouvernance d’OBNL.</H2>
-        <p className="mt-6 text-ink/75 max-w-3xl">
-          Ostrom porte le nom d’Elinor Ostrom, première femme lauréate du prix
-          Nobel d’économie (2009). Ses travaux ont démontré que les communautés
-          peuvent gouverner elles‑mêmes leurs ressources communes — avec les
-          bonnes règles, la confiance mutuelle et des mécanismes de décision
-          collectifs.
-        </p>
+
+        <div className="mt-8 rounded-2xl border border-line/70 bg-paper overflow-hidden max-w-4xl">
+          <div className="flex flex-col md:flex-row">
+            <div className="md:w-64 shrink-0 bg-ink/5 flex items-end justify-center pt-8 md:pt-0">
+              <img
+                src="/Elinor.PNG"
+                alt="Illustration d’Elinor Ostrom"
+                className="w-48 md:w-full max-w-[16rem] object-contain block"
+              />
+            </div>
+            <div className="p-8 md:p-10 flex flex-col justify-center">
+              <p className="font-serif text-xl text-ink font-medium mb-1">Elinor Ostrom</p>
+              <p className="text-sm text-ocre tracking-widest uppercase mb-4">Prix Nobel d’économie 2009</p>
+              <p className="text-ink/80 leading-relaxed mb-4">
+                Politologue et économiste américaine, Elinor Ostrom est la première femme
+                à recevoir le prix Nobel d’économie. Ses recherches sur la gouvernance
+                des <em>communs</em> ont renversé le dogme dominant : les communautés
+                peuvent gérer elles‑mêmes leurs ressources partagées, sans privatisation
+                ni contrôle étatique.
+              </p>
+              <p className="text-ink/80 leading-relaxed mb-4">
+                Son œuvre maîtresse, <em>Governing the Commons</em> (1990), identifie
+                huit principes qui distinguent les organisations collectives durables des
+                autres. Ces principes s’appliquent avec une précision remarquable à la
+                gouvernance des OBNL et des coopératives.
+              </p>
+              <p className="text-ink/70 leading-relaxed text-sm border-l-2 border-ocre pl-4">
+                Notre coopérative porte son nom parce qu’elle a prouvé, données à l’appui,
+                que la gouvernance collective fonctionne — et qu’elle peut être apprise,
+                codifiée et transmise.
+              </p>
+            </div>
+          </div>
+        </div>
+
         <div className="mt-10 grid md:grid-cols-2 gap-4">
           {principes.map((p) => (
             <div key={p.n} className="rounded-xl border border-line/70 p-6">
