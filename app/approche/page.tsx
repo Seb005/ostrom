@@ -95,7 +95,7 @@ export default function ApprochePage() {
             </div>
             <div className="flex-1 flex items-start justify-center p-4 md:p-6 min-h-[220px]">
               <img
-                src="/Elinor2.png"
+                src="/Elinor3.png"
                 alt="Illustration d'Elinor Ostrom"
                 className="w-full object-contain"
               />
